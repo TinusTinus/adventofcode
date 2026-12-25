@@ -1,5 +1,6 @@
 package nl.mvdr.adventofcode.adventofcode2026.day02;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -26,7 +27,9 @@ record Program(List<WaypointColor> instructions) {
     }
     
     Program optimizeForDistance() {
-        // TODO 
-        return this;
+        var optimizedInstructions = instructions.stream()
+                .sorted(Comparator.<WaypointColor>naturalOrder().reversed())
+                .toList();
+        return new Program(optimizedInstructions);
     }
 }

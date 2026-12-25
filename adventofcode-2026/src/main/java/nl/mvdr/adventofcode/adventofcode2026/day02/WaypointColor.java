@@ -3,12 +3,12 @@ package nl.mvdr.adventofcode.adventofcode2026.day02;
 import java.util.stream.Stream;
 
 enum WaypointColor {
-    RED('r'),
     ORANGE('o'),
     YELLOW('y'),
     GREEN('g'),
     BLUE('b'),
-    VIOLET('v');
+    VIOLET('v'),
+    RED('r');
     
     private final char representation;
     
