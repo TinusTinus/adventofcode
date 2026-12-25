@@ -13,18 +13,8 @@ public class Part1 implements IntSolver {
 
     @Override
     public int solve(Stream<String> lines) {
-        var line = lines.reduce((_, _) -> { throw new IllegalArgumentException("Expected single line input"); })
-                .orElseThrow();
-        
-        var program = line.chars()
-                .mapToObj(c -> WaypointColor.of((char)c))
-                .toList();
-        
-        Robot robot = new Robot();
-        for (WaypointColor nextWaypoint : program) {
-            robot = robot.move(nextWaypoint);
-        }
-        
+        var program = Program.parse(lines);
+        var robot = program.execute();
         return robot.distanceTraveled();
     }
 
