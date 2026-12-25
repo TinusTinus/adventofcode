@@ -1,5 +1,7 @@
 package nl.mvdr.adventofcode.adventofcode2026.day03;
 
+import java.util.stream.IntStream;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,15 +13,17 @@ public class Part1 extends FoggyForest {
 
     @Override
     int countSquares(Forest forest, Point topLeftTree) {
-        var squares = 0;
-        for (int offset = 1; topLeftTree.x() + offset <= forest.maxX() && topLeftTree.y() + offset <= forest.maxY(); offset++) {
-            if (forest.trees().contains(new Point(topLeftTree.x() + offset, topLeftTree.y()))
-                    && forest.trees().contains(new Point(topLeftTree.x(), topLeftTree.y() + offset))
-                    && forest.trees().contains(new Point(topLeftTree.x() + offset, topLeftTree.y() + offset))) {
-                squares++;
-            }
-        }
-        return squares;
+        var maxOffset = Math.max(forest.maxX() - topLeftTree.x(), forest.maxY() - topLeftTree.y());
+        
+        return (int) IntStream.range(1, maxOffset + 1)
+                .filter(offset -> containsSquare(forest, topLeftTree, offset))
+                .count();
+    }
+
+    private boolean containsSquare(Forest forest, Point topLeftTree, int squareSize) {
+        return forest.trees().contains(new Point(topLeftTree.x() + squareSize, topLeftTree.y()))
+            && forest.trees().contains(new Point(topLeftTree.x(), topLeftTree.y() + squareSize))
+            && forest.trees().contains(new Point(topLeftTree.x() + squareSize, topLeftTree.y() + squareSize));
     }
 
     public static void main(String[] args) {
