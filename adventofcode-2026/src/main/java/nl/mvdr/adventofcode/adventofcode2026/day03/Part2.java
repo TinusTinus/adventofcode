@@ -11,7 +11,6 @@ public class Part2 extends FoggyForest {
 
     @Override
     int countSquares(Forest forest, Point topLeftTree) {
-        // TODO update for diagonal squares!
         var squares = 0;
         for (int offset0 = 1; offset0 <= forest.maxX() && offset0 <= forest.maxY(); offset0++) {
             for (int offset1 = 0; offset1 <= forest.maxX() && offset1 <= forest.maxY(); offset1++) {
