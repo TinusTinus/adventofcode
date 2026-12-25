@@ -1,7 +1,5 @@
 package nl.mvdr.adventofcode.adventofcode2026.day03;
 
-import java.util.HashSet;
-import java.util.Set;
 import java.util.stream.Stream;
 
 import org.slf4j.Logger;
@@ -16,28 +14,23 @@ public class Part1 implements IntSolver {
 
     @Override
     public int solve(Stream<String> lines) {
-        Set<Point> trees = new HashSet<>();
+        var forest = Forest.parse(lines.toList());
         
-        Point.parse2DMap(lines.toList(), (point, character) -> {
-            if (character == '#') {
-                trees.add(point);
+        return forest.trees()
+                .stream()
+                .mapToInt(tree -> countSquares(forest, tree))
+                .sum();
+    }
+
+    private int countSquares(Forest forest, Point topLeftTree) {
+        var squares = 0;
+        for (int offset = 1; topLeftTree.x() + offset <= forest.maxX() && topLeftTree.y() + offset <= forest.maxY(); offset++) {
+            if (forest.trees().contains(new Point(topLeftTree.x() + offset, topLeftTree.y()))
+                    && forest.trees().contains(new Point(topLeftTree.x(), topLeftTree.y() + offset))
+                    && forest.trees().contains(new Point(topLeftTree.x() + offset, topLeftTree.y() + offset))) {
+                squares++;
             }
-        });
-        
-        var maxX = Point.maxX(trees);
-        var maxY = Point.maxY(trees);
-        
-        int squares = 0;
-        for (var tree : trees) {
-            for (int offset = 1; tree.x() + offset <= maxX && tree.y() + offset <= maxY; offset++) {
-                if (trees.contains(new Point(tree.x() + offset, tree.y()))
-                        && trees.contains(new Point(tree.x(), tree.y() + offset))
-                        && trees.contains(new Point(tree.x() + offset, tree.y() + offset))) {
-                    squares++;
-                }
-            }
-        };
-    
+        }
         return squares;
     }
 
