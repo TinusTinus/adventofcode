@@ -23,6 +23,7 @@
         <module>adventofcode-2023</module>
         <module>adventofcode-2024</module>
         <module>adventofcode-2025</module>
+        <module>adventofcode-2026</module>
     </modules>
 
     <properties>
