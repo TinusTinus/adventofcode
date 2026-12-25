@@ -11,9 +11,11 @@ public class Part2 extends FoggyForest {
 
     @Override
     int countSquares(Forest forest, Point topLeftTree) {
+        var maxOffset = Math.min(forest.maxX(), forest.maxY());
+        
         var squares = 0;
-        for (int offset0 = 1; offset0 <= forest.maxX() && offset0 <= forest.maxY(); offset0++) {
-            for (int offset1 = 0; offset1 <= forest.maxX() && offset1 <= forest.maxY(); offset1++) {
+        for (int offset0 = 1; offset0 <= maxOffset; offset0++) {
+            for (int offset1 = 0; offset1 <= maxOffset; offset1++) {
                 if (forest.trees().contains(new Point(topLeftTree.x() + offset0, topLeftTree.y() + offset1))
                         && forest.trees().contains(new Point(topLeftTree.x() - offset1, topLeftTree.y() + offset0))
                         && forest.trees().contains(new Point(topLeftTree.x() + offset0 - offset1, topLeftTree.y() + offset0 + offset1))) {
