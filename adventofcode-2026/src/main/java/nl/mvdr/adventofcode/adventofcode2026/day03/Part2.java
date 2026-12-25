@@ -11,13 +11,15 @@ public class Part2 extends FoggyForest {
 
     @Override
     int countSquares(Forest forest, Point topLeftTree) {
-        // TODO update for diagonal squares
+        // TODO update for diagonal squares!
         var squares = 0;
-        for (int offset = 1; topLeftTree.x() + offset <= forest.maxX() && topLeftTree.y() + offset <= forest.maxY(); offset++) {
-            if (forest.trees().contains(new Point(topLeftTree.x() + offset, topLeftTree.y()))
-                    && forest.trees().contains(new Point(topLeftTree.x(), topLeftTree.y() + offset))
-                    && forest.trees().contains(new Point(topLeftTree.x() + offset, topLeftTree.y() + offset))) {
-                squares++;
+        for (int offset0 = 1; offset0 <= forest.maxX() && offset0 <= forest.maxY(); offset0++) {
+            for (int offset1 = 0; offset1 <= forest.maxX() && offset1 <= forest.maxY(); offset1++) {
+                if (forest.trees().contains(new Point(topLeftTree.x() + offset0, topLeftTree.y() + offset1))
+                        && forest.trees().contains(new Point(topLeftTree.x() - offset1, topLeftTree.y() + offset0))
+                        && forest.trees().contains(new Point(topLeftTree.x() + offset0 - offset1, topLeftTree.y() + offset0 + offset1))) {
+                    squares++;
+                }
             }
         }
         return squares;
