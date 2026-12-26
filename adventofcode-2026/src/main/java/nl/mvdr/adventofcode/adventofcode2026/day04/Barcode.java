@@ -12,29 +12,32 @@ record Barcode(List<Color> colors) {
     private static final Logger LOGGER = LoggerFactory.getLogger(Barcode.class);
     
     static Barcode parse(String representation) {
-        var colors = representation.chars()
-                .mapToObj(c -> Color.parse((char)c))
-                .toList();
+        var colors = Color.parse(representation);
         return new Barcode(colors);
     }
     
     int findMinimumInstructionSequenceLength() {
+        return findInstructionSequence().size();
+    }
+
+    List<Color> findInstructionSequence() {
         var sequence = IntStream.iterate(1, i -> i + 1)
                 .mapToObj(this::findInstructionSequence)
                 .filter(Objects::nonNull)
                 .findFirst()
                 .orElseThrow(() -> new NoSuchSequenceException());
         
-        LOGGER.info("Minimum instruction sequence for {}: {}", this, Color.toString(sequence)); // TODO reduce log level to debug
-        
-        return sequence.size();
+        LOGGER.debug("Minimum instruction sequence for {}: {}", this, Color.toString(sequence));
+        return sequence;
     }
     
     private List<Color> findInstructionSequence(int length) {
         try {
             return IntStream.range(0, length)
-                    .mapToObj(i -> IntStream.range(0, colors.size() / length)
-                            .mapToObj(j -> colors.get(i + j * length))
+                    .mapToObj(i -> IntStream.iterate(0, j -> j + 1)
+                            .map(j -> i + j * length)
+                            .takeWhile(k -> k < colors.size())
+                            .mapToObj(colors::get)
                             .filter(Objects::nonNull)
                             .distinct()
                             .reduce((_, _) -> { throw new NoSuchSequenceException(); })

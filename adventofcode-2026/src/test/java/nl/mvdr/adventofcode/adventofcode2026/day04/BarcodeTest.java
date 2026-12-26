@@ -23,4 +23,22 @@ class BarcodeTest {
         
         assertEquals(expectedLength, length);
     }
+    
+    @ParameterizedTest
+    @CsvSource({
+        "rgbrgbrgbr, rgb",
+        "?rv, vr",
+//        "o??v???y, ovyvo",
+//        "??bg?v??, bvbg",
+        "??b?????, b"
+//        "???, r"
+    })
+    void testMinimumSequence(String barcodeString, String expectedSequenceString) {
+        var barcode = Barcode.parse(barcodeString);
+        
+        var sequence = barcode.findInstructionSequence();
+        
+        var expectedSequence = Color.parse(expectedSequenceString);
+        assertEquals(expectedSequence, sequence);
+    }
 }

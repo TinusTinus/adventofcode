@@ -28,6 +28,13 @@ enum Color {
         };
     }
     
+    static List<Color> parse(String representation) {
+        var colors = representation.chars()
+                .mapToObj(c -> parse((char)c))
+                .toList();
+        return colors;
+    }
+    
     char getRepresentation() {
         return representation;
     }

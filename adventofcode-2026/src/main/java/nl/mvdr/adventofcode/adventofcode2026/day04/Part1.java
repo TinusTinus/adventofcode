@@ -22,6 +22,8 @@ public class Part1 implements IntSolver {
         var instance = new Part1();
         var result = instance.solve("input-day04.txt");
         LOGGER.info(result);
+        
+        // 7095 is too low
     }
 }
  
