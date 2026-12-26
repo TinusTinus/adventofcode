@@ -26,7 +26,8 @@ interface Button {
         } else {
             throw new IllegalArgumentException("Unable to parse displayedValue: " + stringRepresentation);
         }
-        return result;
+        
+        return new SafeguardedButton(result);
     }
 
     private static long append(long displayedValue, int a) {
