@@ -1,0 +1,28 @@
+package nl.mvdr.adventofcode.adventofcode2026.day04;
+
+import java.util.stream.Stream;
+
+enum Color {
+    RED('r'),
+    ORANGE('o'),
+    YELLOW('y'),
+    GREEN('g'),
+    BLUE('b'),
+    VIOLET('v');
+    
+    private final char representation;
+    
+    private Color(char representation) {
+        this.representation = representation;
+    }
+    
+    static Color parse(char representation) {
+        return switch (representation) {
+            case '?' -> null;
+            default -> Stream.of(Color.values())
+            .filter(color -> color.representation == representation)
+            .findFirst()
+            .orElseThrow();
+        };
+    }
+}
