@@ -6,18 +6,18 @@ interface Button {
     
     static Button parse(String stringRepresentation) {
         Button result;
-        if (stringRepresentation.matches("\\[\\d\\]")) {
-            var a = Integer.parseInt(stringRepresentation.substring(1, 2));
+        if (stringRepresentation.matches("\\[\\d*\\]")) {
+            var a = Integer.parseInt(stringRepresentation.substring(1, stringRepresentation.length() - 1));
             result = displayedValue -> append(displayedValue, a);
-        } else if (stringRepresentation.matches("\\[\\*\\d\\]")) {
-            var a = Integer.parseInt(stringRepresentation.substring(2, 3));
+        } else if (stringRepresentation.matches("\\[\\*\\d*\\]")) {
+            var a = Integer.parseInt(stringRepresentation.substring(2, stringRepresentation.length() - 1));
             result = displayedValue -> multiply(displayedValue, a);
-        } else if (stringRepresentation.matches("\\[/\\d\\]")) {
-            var a = Integer.parseInt(stringRepresentation.substring(2, 3));
+        } else if (stringRepresentation.matches("\\[/\\d*\\]")) {
+            var a = Integer.parseInt(stringRepresentation.substring(2, stringRepresentation.length() - 1));
             result = displayedValue -> divide(displayedValue, a);
         } else if (stringRepresentation.matches("\\[\\d->\\d\\]")) {
             var a = Integer.parseInt(stringRepresentation.substring(1, 2));
-            var b = Integer.parseInt(stringRepresentation.substring(3, 4));
+            var b = Integer.parseInt(stringRepresentation.substring(4, 5));
             result = displayedValue -> replace(displayedValue, a, b);
         } else if (stringRepresentation.equals("[oct]")) {
             result = Button::toOctal;
