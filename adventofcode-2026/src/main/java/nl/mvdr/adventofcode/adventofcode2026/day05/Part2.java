@@ -15,7 +15,7 @@ public class Part2 implements LongSolver {
     public long solve(Stream<String> lines) {
         var microwave = FancyMicrowave.parse(lines);
         
-        return microwave.findObtainableNumbers()
+        return microwave.findAllObtainableNumbers()
                 .stream()
                 .mapToLong(Long::longValue)
                 .sum();

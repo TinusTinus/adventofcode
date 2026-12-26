@@ -22,10 +22,6 @@ record FancyMicrowave(Set<Button> buttons) {
         return new FancyMicrowave(buttons);
     }
     
-    Set<Long> findObtainableNumbers() {
-        return findObtainableNumbers(Integer.MAX_VALUE);
-    }
-    
     Set<Long> findObtainableNumbers(int maxButtonPresses) {
         Set<Long> result = new HashSet<>();
         var newNumbers = Set.of(0L);
@@ -43,5 +39,9 @@ record FancyMicrowave(Set<Button> buttons) {
         result.addAll(newNumbers);
         
         return result;
+    }
+    
+    Set<Long> findAllObtainableNumbers() {
+        return findObtainableNumbers(Integer.MAX_VALUE);
     }
 }
