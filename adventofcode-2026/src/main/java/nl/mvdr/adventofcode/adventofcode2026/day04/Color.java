@@ -25,4 +25,8 @@ enum Color {
             .orElseThrow();
         };
     }
+    
+    char getRepresentation() {
+        return representation;
+    }
 }
