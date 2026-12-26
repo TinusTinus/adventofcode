@@ -1,5 +1,7 @@
 package nl.mvdr.adventofcode.adventofcode2026.day04;
 
+import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 enum Color {
@@ -28,5 +30,18 @@ enum Color {
     
     char getRepresentation() {
         return representation;
+    }
+    
+    static final String toString(List<Color> colors) {
+        return colors.stream()
+                .map(color -> toString(color))
+                .collect(Collectors.joining());
+    }
+    
+    private static String toString(Color color) {
+        return switch (color) {
+            case null -> "?";
+            default -> "" + color.getRepresentation();
+        };
     }
 }

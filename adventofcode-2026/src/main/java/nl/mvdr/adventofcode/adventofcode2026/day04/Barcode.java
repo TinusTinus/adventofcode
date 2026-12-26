@@ -2,7 +2,6 @@ package nl.mvdr.adventofcode.adventofcode2026.day04;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import org.slf4j.Logger;
@@ -20,36 +19,35 @@ record Barcode(List<Color> colors) {
     }
     
     int findMinimumInstructionSequenceLength() {
-        var result = IntStream.iterate(1, i -> i + 1)
-                .filter(this::hasInstructionSequence)
+        var sequence = IntStream.iterate(1, i -> i + 1)
+                .mapToObj(this::findInstructionSequence)
+                .filter(Objects::nonNull)
                 .findFirst()
-                .orElseThrow();
+                .orElseThrow(() -> new NoSuchSequenceException());
         
-        LOGGER.info("Minimum instruction sequence length for {}: {}", this, result); // TODO reduce to debug?
+        LOGGER.info("Minimum instruction sequence for {}: {}", this, Color.toString(sequence)); // TODO reduce log level to debug
         
-        return result;
+        return sequence.size();
     }
     
-    private boolean hasInstructionSequence(int length) {
-        return IntStream.range(0, length)
-                .allMatch(i -> IntStream.range(0, colors.size() / length)
-                        .mapToObj(j -> colors.get(i + j * length))
-                        .filter(Objects::nonNull)
-                        .distinct()
-                        .count() <= 1);
+    private List<Color> findInstructionSequence(int length) {
+        try {
+            return IntStream.range(0, length)
+                    .mapToObj(i -> IntStream.range(0, colors.size() / length)
+                            .mapToObj(j -> colors.get(i + j * length))
+                            .filter(Objects::nonNull)
+                            .distinct()
+                            .reduce((_, _) -> { throw new NoSuchSequenceException(); })
+                            .orElse(Color.ORANGE))
+                    .toList();
+        } catch (NoSuchSequenceException e) {
+            LOGGER.trace("No sequence with length {} found for barcode {}", length, this, e);
+            return null;
+        }
     }
     
     @Override
     public final String toString() {
-        return colors.stream()
-                .map(this::toString)
-                .collect(Collectors.joining());
-    }
-    
-    private String toString(Color color) {
-        return switch (color) {
-            case null -> "?";
-            default -> "" + color.getRepresentation();
-        };
+        return Color.toString(colors);
     }
 }
