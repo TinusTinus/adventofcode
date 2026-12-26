@@ -13,10 +13,12 @@ public class Part1 implements IntSolver {
 
     @Override
     public int solve(Stream<String> lines) {
-        String line = lines.reduce((_, _) -> { throw new IllegalArgumentException("Expected a single line"); })
-                .orElseThrow();
+        var microwave = FancyMicrowave.parse(lines);
         
-        return 3; // TODO implement
+        return microwave.findObtainableNumbers(3)
+                .stream()
+                .mapToInt(Integer::intValue)
+                .sum();
     }
 
     public static void main(String[] args) {
