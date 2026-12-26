@@ -2,7 +2,7 @@ package nl.mvdr.adventofcode.adventofcode2026.day05;
 
 interface Button {
 
-    int press(int value);
+    long press(long displayedInput);
     
     static Button parse(String stringRepresentation) {
         Button result;
@@ -29,27 +29,27 @@ interface Button {
         return result;
     }
 
-    private static int append(int displayedValue, int a) {
-        return Integer.parseInt("" + displayedValue + a);
+    private static long append(long displayedValue, int a) {
+        return Long.parseLong("" + displayedValue + a);
     }
     
-    private static int multiply(int dispayedValue, int a) {
-        return dispayedValue * a;
+    private static long multiply(long displayedValue, int a) {
+        return displayedValue * a;
     }
 
-    private static int divide(int displayedValue, int a) {
+    private static long divide(long displayedValue, int a) {
         return displayedValue / a;
     }
     
-    private static int replace(int displayedValue, int a, int b) {
-        return Integer.parseInt(("" + displayedValue).replaceAll("" + a, "" + b));
+    private static long replace(long displayedValue, int a, int b) {
+        return Long.parseLong(("" + displayedValue).replaceAll("" + a, "" + b));
     }
     
-    private static int toOctal(int displayedValue) {
-        return Integer.parseInt(Integer.toOctalString(displayedValue));
+    private static long toOctal(long displayedValue) {
+        return Long.parseLong(Long.toOctalString(displayedValue));
     }
 
-    private static int backspace(int displayedValue) {
+    private static long backspace(long displayedValue) {
         return displayedValue / 10;
     }
 }
