@@ -1,6 +1,7 @@
 package nl.mvdr.adventofcode.adventofcode2026.day04;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 record Barcode(List<Color> colors) {
 
@@ -9,6 +10,17 @@ record Barcode(List<Color> colors) {
                 .mapToObj(c -> Color.parse((char)c))
                 .toList();
         return new Barcode(colors);
+    }
+    
+    int findMinimumInstructionSequenceLength() {
+        return IntStream.iterate(1, i -> i + 1)
+                .filter(this::hasInstructionSequence)
+                .findFirst()
+                .orElseThrow();
+    }
+    
+    private boolean hasInstructionSequence(int length) {
+        return true; // TODO implement
     }
     
 }

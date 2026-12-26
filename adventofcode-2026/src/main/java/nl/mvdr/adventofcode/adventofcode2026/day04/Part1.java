@@ -13,9 +13,9 @@ public class Part1 implements IntSolver {
 
     @Override
     public int solve(Stream<String> lines) {
-        lines.map(Barcode::parse);
-        
-        return 3; // TODO
+        return lines.map(Barcode::parse)
+                .mapToInt(Barcode::findMinimumInstructionSequenceLength)
+                .sum();
     }
 
     public static void main(String[] args) {
