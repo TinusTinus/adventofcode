@@ -6,9 +6,9 @@ import org.junit.jupiter.params.provider.Arguments;
 
 import nl.mvdr.adventofcode.solver.SolverTest;
 
-public class Part2Test extends SolverTest<Part2> {
+class Part2Test extends SolverTest<Part2> {
 
-    public Part2Test() {
+    Part2Test() {
         super(Part2.class);
     }
     
