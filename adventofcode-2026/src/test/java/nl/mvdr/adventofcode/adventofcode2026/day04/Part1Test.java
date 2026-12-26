@@ -14,6 +14,6 @@ class Part1Test extends SolverTest<Part1> {
     
     static Stream<Arguments> testSolution() {
         return Stream.of(
-                Arguments.of("16", "example-day04.txt"));
+                Arguments.of("16", "example-day04-0.txt"));
     }
 }
