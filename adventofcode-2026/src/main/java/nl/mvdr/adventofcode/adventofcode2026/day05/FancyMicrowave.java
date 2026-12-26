@@ -23,28 +23,25 @@ record FancyMicrowave(Set<Button> buttons) {
     }
     
     Set<Long> findObtainableNumbers() {
-        return findObtainableNumbersFrom(Set.of(0L), Integer.MAX_VALUE);
+        return findObtainableNumbers(Integer.MAX_VALUE);
     }
     
     Set<Long> findObtainableNumbers(int maxButtonPresses) {
-        return findObtainableNumbersFrom(Set.of(0L), maxButtonPresses);
-    }
-    
-    Set<Long> findObtainableNumbersFrom(Set<Long> startingDisplayedNumbers, int maxRemainingButtonPresses) {
-        Set<Long> result;
-        if (maxRemainingButtonPresses == 0 || startingDisplayedNumbers.isEmpty()) {
-            result = startingDisplayedNumbers;
-        } else {
-            result = new HashSet<>(startingDisplayedNumbers);
-            
-            Set<Long> newNumbers = startingDisplayedNumbers.stream()
+        Set<Long> result = new HashSet<>();
+        var newNumbers = Set.of(0L);
+        int remainingButtonPresses = maxButtonPresses;
+        
+        while (remainingButtonPresses != 0 && !newNumbers.isEmpty()) {
+            result.addAll(newNumbers);
+            newNumbers = newNumbers.stream()
                     .flatMap(displayedNumber -> buttons.stream().map(button -> button.press(displayedNumber)))
                     .distinct()
-                    .filter(not(startingDisplayedNumbers::contains))
+                    .filter(not(result::contains))
                     .collect(Collectors.toSet());
-            result.addAll(findObtainableNumbersFrom(newNumbers, maxRemainingButtonPresses - 1));
+            remainingButtonPresses--;
         }
+        result.addAll(newNumbers);
+        
         return result;
     }
-
 }
