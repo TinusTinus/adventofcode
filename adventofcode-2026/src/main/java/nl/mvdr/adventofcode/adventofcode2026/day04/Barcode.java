@@ -25,6 +25,7 @@ record Barcode(List<Color> colors) {
                 .allMatch(i -> IntStream.range(0, colors.size() / length)
                         .mapToObj(j -> colors.get(i + j * length))
                         .filter(Objects::nonNull)
+                        .distinct()
                         .count() <= 1);
     }
 }
