@@ -22,13 +22,17 @@ record FancyMicrowave(Set<Button> buttons) {
         return new FancyMicrowave(buttons);
     }
     
+    Set<Long> findObtainableNumbers() {
+        return findObtainableNumbersFrom(Set.of(0L), Integer.MAX_VALUE);
+    }
+    
     Set<Long> findObtainableNumbers(int maxButtonPresses) {
         return findObtainableNumbersFrom(Set.of(0L), maxButtonPresses);
     }
     
     Set<Long> findObtainableNumbersFrom(Set<Long> startingDisplayedNumbers, int maxRemainingButtonPresses) {
         Set<Long> result;
-        if (maxRemainingButtonPresses == 0) {
+        if (maxRemainingButtonPresses == 0 || startingDisplayedNumbers.isEmpty()) {
             result = startingDisplayedNumbers;
         } else {
             result = new HashSet<>(startingDisplayedNumbers);
