@@ -28,10 +28,7 @@ class BarcodeTest {
     @CsvSource({
         "rgbrgbrgbr, rgb",
         "?rv, vr",
-//        "o??v???y, ovyvo",
-//        "??bg?v??, bvbg",
         "??b?????, b"
-//        "???, r"
     })
     void testMinimumSequence(String barcodeString, String expectedSequenceString) {
         var barcode = Barcode.parse(barcodeString);
