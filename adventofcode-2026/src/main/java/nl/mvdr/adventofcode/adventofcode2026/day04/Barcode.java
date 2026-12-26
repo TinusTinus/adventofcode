@@ -20,7 +20,7 @@ record Barcode(List<Color> colors) {
     }
     
     private boolean hasInstructionSequence(int length) {
-        return true; // TODO implement
+        return IntStream.range(0, length)
+                .allMatch(i -> true); // TODO implement
     }
-    
 }
