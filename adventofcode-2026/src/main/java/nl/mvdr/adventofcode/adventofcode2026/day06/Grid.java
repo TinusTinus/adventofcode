@@ -37,6 +37,9 @@ public record Grid(Graph<Light, DefaultEdge> graph) {
     }
     
     Light findMiddleLight() {
+
+        // The middle light is the only one with equal distance to each corner
+        
         ShortestPathAlgorithm<Light, DefaultEdge> algorithm = new DijkstraShortestPath<>(graph);
         
         var shortestPathsToCorners = findCorners().stream()
